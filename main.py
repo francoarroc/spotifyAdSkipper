@@ -2,10 +2,29 @@ import psutil
 import winsdk
 import pathlib
 import json
+import subprocess
+import time
+
+
+#closes spotify (windows only)
+def closeSpotify():
+    for proc in psutil.process_iter(["pid", "name"]):
+        if  proc.info["name"] and proc.info["name"].lower() == "spotify.exe":
+            try:
+                proc.terminate()
+            except (psutil.NoSuchProcess, psutil.AccessDenied):
+                pass
 
 
 
+#opens spotify (windows only)
+def openSpotify(spotify_path):
+    subprocess.Popen(spotify_path)
 
+##############################################################
+##############################################################
+
+# MAIN
 data_path = pathlib.Path(__file__).resolve().parent / "data.json"
 if not pathlib.Path.exists(data_path):
     
@@ -14,16 +33,29 @@ if not pathlib.Path.exists(data_path):
     "launch_on_startup": True
     }
 
-
-    json_path = pathlib.Path(__file__).resolve().parent / "data.json"
-    json_path.write_text(json.dumps(default_data, indent=4), encoding="utf-8")
+    data_path.write_text(json.dumps(default_data, indent=4), encoding="utf-8")
 
 data = json.loads(data_path.read_text(encoding="utf-8"))
 
-if data["spotify_path"] == None:
+while data["spotify_path"] == None:
     from checkpath import update_spotify_path
     update_spotify_path()
     data = json.loads(data_path.read_text(encoding="utf-8"))
+    time.sleep(0.5)
 
 
-#print(data)
+closeSpotify()
+timeout = 10
+deadline = time.monotonic() + timeout
+closedSpotify = False
+
+while not closedSpotify and time.monotonic() < deadline:
+    spotify_running = any(
+        proc.info["name"] == "Spotify.exe"
+        for proc in psutil.process_iter(["name"])
+    )
+    if not spotify_running:
+        closedSpotify = True
+    else:
+        time.sleep(0.05)
+openSpotify(data["spotify_path"])

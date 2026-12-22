@@ -4,23 +4,27 @@ def update_spotify_path():
     import sys
     import json
 
+
+    # -Currently there's only support for windows.
     SPOTIFY_PATHS = {
         "win32": [
             pathlib.Path(os.environ.get("APPDATA", "")) / "Spotify" / "Spotify.exe",
             pathlib.Path(os.environ.get("LOCALAPPDATA", "")) / "Microsoft" / "WindowsApps" / "Spotify.exe",
-        ],
-        "darwin": [
-            pathlib.Path("/Applications/Spotify.app/Contents/MacOS/Spotify"),
-            pathlib.Path.home() / "Applications" / "Spotify.app" / "Contents" / "MacOS" / "Spotify",
-        ],
-        "linux": [
-            pathlib.Path("/usr/bin/spotify"),
-            pathlib.Path("/usr/share/spotify/spotify"),
-            pathlib.Path("/opt/spotify/spotify"),
-            pathlib.Path("/snap/bin/spotify"),
-            pathlib.Path("/var/lib/flatpak/exports/bin/com.spotify.Client"),
-            pathlib.Path.home() / ".local/share/flatpak/exports/bin/com.spotify.Client",
-        ],
+        ]
+        # ,
+        # "darwin": [
+        #     pathlib.Path("/Applications/Spotify.app/Contents/MacOS/Spotify"),
+        #     pathlib.Path.home() / "Applications" / "Spotify.app" / "Contents" / "MacOS" / "Spotify",
+        # ]
+        # ,
+        # "linux": [
+        #     pathlib.Path("/usr/bin/spotify"),
+        #     pathlib.Path("/usr/share/spotify/spotify"),
+        #     pathlib.Path("/opt/spotify/spotify"),
+        #     pathlib.Path("/snap/bin/spotify"),
+        #     pathlib.Path("/var/lib/flatpak/exports/bin/com.spotify.Client"),
+        #     pathlib.Path.home() / ".local/share/flatpak/exports/bin/com.spotify.Client",
+        # ]
     }
 
     os_key = "linux" if sys.platform.startswith("linux") else sys.platform

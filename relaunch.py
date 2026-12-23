@@ -15,7 +15,7 @@ def reopenSpotify(should_open: bool, spotify_path: pathlib.Path | None = None):
 
         while not closedSpotify and time.monotonic() < deadline:
             spotify_running = any(
-                proc.info["name"] == "Spotify.exe"
+                proc.info["name"].lower() == "spotify.exe"
                 for proc in psutil.process_iter(["name"])
             )
             if not spotify_running:

@@ -6,12 +6,6 @@ import threading
 from relaunch import reopenSpotify
 
 
-    
-
-    
-
-##############################################################
-##############################################################
 
 # MAIN
 data_path = pathlib.Path(__file__).resolve().parent / "data.json"
@@ -19,7 +13,8 @@ if not pathlib.Path.exists(data_path):
     
     default_data = {
     "spotify_path": None,
-    "launch_on_startup": True
+    "launch_on_startup": True,
+    "Focus_Mode": True
     }
 
     data_path.write_text(json.dumps(default_data, indent=4), encoding="utf-8")

@@ -38,10 +38,11 @@ def update_spotify_path():
             found_path = str(candidate)
             break
         #else:
-            #TODO: Function where the user inputs their own spotify path
+            ##TODO: Function where the user inputs their own spotify path if path isnt automatically found
             #pass
 
-
+    if found_path==None:
+        raise TypeError("Path cannot be 'None'")
     parentPath = pathlib.Path(__file__).resolve().parent
     dataPath = parentPath / "data.json"
 

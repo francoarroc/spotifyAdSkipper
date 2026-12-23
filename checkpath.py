@@ -27,14 +27,19 @@ def update_spotify_path():
         # ]
     }
 
-    os_key = "linux" if sys.platform.startswith("linux") else sys.platform
-    candidates = SPOTIFY_PATHS.get(os_key, [])
-
+    #os_key = "linux" if sys.platform.startswith("linux") else sys.platform
+    os_key=sys.platform
+    if os_key=="win32":
+        candidates = SPOTIFY_PATHS.get(os_key, [])
+    else: raise NotImplementedError("There's currently only support for windows. Os type detected as not 'win32'")
     found_path = None
     for candidate in candidates:
         if candidate.exists():
             found_path = str(candidate)
             break
+        #else:
+            #TODO: Function where the user inputs their own spotify path
+            #pass
 
 
     parentPath = pathlib.Path(__file__).resolve().parent
@@ -42,7 +47,7 @@ def update_spotify_path():
 
     data = json.loads(dataPath.read_text(encoding="utf-8"))
 
-    data["spotify_path"] = str(found_path) if found_path else None
+    data["spotify_path"] = str(found_path)
 
     dataPath.write_text(json.dumps(data, indent=4), encoding="utf-8")
 

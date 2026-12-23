@@ -1,12 +1,15 @@
 import psutil
 import pathlib
+import time
+import subprocess
+from pywinauto import Desktop
 
 def reopenSpotify(should_open: bool, spotify_path: pathlib.Path | None = None):
     
     closeSpotify()
-    if should_open and spotify_path:
-        import time
 
+    if should_open and spotify_path:
+        
         deadline = time.monotonic() + 10
         closedSpotify = False
 
@@ -19,13 +22,14 @@ def reopenSpotify(should_open: bool, spotify_path: pathlib.Path | None = None):
                 closedSpotify = True
             else:
                 time.sleep(0.05)
+
         if closedSpotify:
             openSpotify(spotify_path)
             deadline = time.monotonic() + 10
-            spotifyMinimized = False
+            #spotifyMinimized = False
             while time.monotonic() < deadline:
                 if minimize_spotify_windows():
-                    spotifyMinimized = True
+                    #spotifyMinimized = True
                     break
                 time.sleep(0.1)
             #if not spotifyMinimized:
@@ -36,7 +40,6 @@ def reopenSpotify(should_open: bool, spotify_path: pathlib.Path | None = None):
 
 #opens spotify (windows only)
 def openSpotify(spotify_path):
-    import subprocess
     subprocess.Popen(spotify_path)
 
 
@@ -52,7 +55,6 @@ def closeSpotify():
 
 #minimizes spotify (windows only)
 def minimize_spotify_windows():
-    from pywinauto import Desktop
     desktop = Desktop(backend="win32")
     found_window = False
 

@@ -1,9 +1,10 @@
 import psutil
-import winsdk
 import pathlib
 import json
 import subprocess
 import time
+from pywinauto import Desktop
+
 
 
 #closes spotify (windows only)
@@ -20,6 +21,28 @@ def closeSpotify():
 #opens spotify (windows only)
 def openSpotify(spotify_path):
     subprocess.Popen(spotify_path)
+
+
+def minimize_spotify_windows():
+    desktop = Desktop(backend="win32")
+    found_window = False
+
+    for proc in psutil.process_iter(["pid", "name"]):
+        if (proc.info["name"] or "").casefold() != "spotify.exe":
+            continue
+
+        for window in desktop.windows(process=proc.info["pid"]):
+            if window.is_visible():
+                window.minimize()
+                found_window = True
+
+    return found_window
+
+
+
+    
+
+    
 
 ##############################################################
 ##############################################################
@@ -58,4 +81,11 @@ while not closedSpotify and time.monotonic() < deadline:
         closedSpotify = True
     else:
         time.sleep(0.05)
+
+
+
 openSpotify(data["spotify_path"])
+deadline = time.monotonic() + 10
+while time.monotonic() < deadline:
+    if minimize_spotify_windows():
+        break

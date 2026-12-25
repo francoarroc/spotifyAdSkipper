@@ -1,6 +1,9 @@
 from relaunch import reopenSpotify
 from config import config
 import time
+
+
+
 def main():
 
     #setup

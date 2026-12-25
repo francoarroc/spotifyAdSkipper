@@ -19,10 +19,9 @@ def config() -> pathlib.Path:
 
     data = json.loads(data_path.read_text(encoding="utf-8"))
 
-    while data["spotify_path"] == None:
+    if data["spotify_path"] == None:
         update_spotify_path()
         data = json.loads(data_path.read_text(encoding="utf-8"))
-        time.sleep(0.5)
 
     return pathlib.Path(data["spotify_path"])
 

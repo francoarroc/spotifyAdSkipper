@@ -1,3 +1,33 @@
+import pathlib
+import time
+import json
+
+
+def config() -> pathlib.Path:
+    #returns spotify's path for main to use after config finishes
+
+    data_path = pathlib.Path(__file__).resolve().parent / "data.json"
+    if not pathlib.Path.exists(data_path):
+        
+        default_data = {
+        "spotify_path": None,
+        "launch_on_startup": True,
+        "Focus_Mode": True
+        }
+
+        data_path.write_text(json.dumps(default_data, indent=4), encoding="utf-8")
+
+    data = json.loads(data_path.read_text(encoding="utf-8"))
+
+    while data["spotify_path"] == None:
+        update_spotify_path()
+        data = json.loads(data_path.read_text(encoding="utf-8"))
+        time.sleep(0.5)
+
+    return pathlib.Path(data["spotify_path"])
+
+
+
 def update_spotify_path():    
     import os
     import pathlib

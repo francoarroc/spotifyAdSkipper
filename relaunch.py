@@ -8,7 +8,7 @@ def reopenSpotify(should_open: bool, spotify_path: pathlib.Path | None = None):
     
     closeSpotify()
 
-    if should_open and spotify_path:
+    if should_open==True and spotify_path!=None:
         
         deadline = time.monotonic() + 10
         closedSpotify = False
@@ -35,6 +35,7 @@ def reopenSpotify(should_open: bool, spotify_path: pathlib.Path | None = None):
             #if not spotifyMinimized:
             #    pass
         else: raise TimeoutError("Spotify wasn't detected to be closed after 10 seconds.")
+    elif should_open==True and spotify_path==None: raise ValueError("should_open can not be True without passing an argument for spotify_path")
                     
 
 

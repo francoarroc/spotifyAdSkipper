@@ -8,8 +8,15 @@ import pathlib
 
 async def checkCurrentPlaying(spotify_session: MediaSession ,history_path: pathlib.path) -> bool:
 
+
+#what i need to do
+#start a loop
+#have the loop subscribe to media manager to listen to spotify changes, using await, then take what is now being played and save it on history.json
+#check if what was appended was an ad, if it was, return true, else false:
     adDetected = False
-    await spotify_session.playback_info_changed()
+    loop = asyncio.Eventloop.get_running_loop()
+    
+    spotify_session.playback_info_changed()
     #logic to check for new data
     return adDetected
 

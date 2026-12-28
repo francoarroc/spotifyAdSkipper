@@ -4,9 +4,9 @@ import time
 import subprocess
 from pywinauto import Desktop
 
-def reopenSpotify(should_open: bool, spotify_path: pathlib.Path | None = None):
+def reopen_spotify(should_open: bool, spotify_path: pathlib.Path | None = None):
     
-    closeSpotify()
+    close_spotify()
 
     if should_open==True and spotify_path!=None:
         
@@ -24,7 +24,7 @@ def reopenSpotify(should_open: bool, spotify_path: pathlib.Path | None = None):
                 time.sleep(0.05)
 
         if closedSpotify:
-            openSpotify(spotify_path)
+            open_spotify(spotify_path)
             deadline = time.monotonic() + 10
             #spotifyMinimized = False
             while time.monotonic() < deadline:
@@ -40,12 +40,12 @@ def reopenSpotify(should_open: bool, spotify_path: pathlib.Path | None = None):
 
 
 #opens spotify (windows only)
-def openSpotify(spotify_path):
+def open_spotify(spotify_path):
     subprocess.Popen(spotify_path)
 
 
 #closes spotify (windows only)
-def closeSpotify():
+def close_spotify() -> None:
     for proc in psutil.process_iter(["pid", "name"]):
         if  proc.info["name"] and proc.info["name"].lower() == "spotify.exe":
             try:
@@ -55,11 +55,11 @@ def closeSpotify():
 
 
 #minimizes spotify (windows only)
-def minimize_spotify_windows():
+def minimize_spotify_windows() -> bool:
     desktop = Desktop(backend="win32")
     found_window = False
 
-    for proc in psutil.process_iter(["pid", "name"]):
+    for proc in psutil.process_iter(attrs=["pid", "name"]):
         if (proc.info["name"] or "").casefold() != "spotify.exe":
             continue
 

@@ -3,7 +3,7 @@ import time
 import json
 
 
-def config() -> pathlib.Path:
+def config() -> tuple[pathlib.Path, bool]:
     #returns spotify's path for main to use after config finishes
 
     data_path = pathlib.Path(__file__).resolve().parent / "data.json"
@@ -12,7 +12,7 @@ def config() -> pathlib.Path:
         default_data = {
         "spotify_path": None,
         "launch_on_startup": True,
-        "Focus_Mode": True
+        "sspotify_should_reopen": True
         }
 
         data_path.write_text(json.dumps(default_data, indent=4), encoding="utf-8")
@@ -23,7 +23,7 @@ def config() -> pathlib.Path:
         update_spotify_path()
         data = json.loads(data_path.read_text(encoding="utf-8"))
 
-    return pathlib.Path(data["spotify_path"])
+    return (pathlib.Path(data["spotify_path"]),data["spotify_should_reopen"])
 
 
 

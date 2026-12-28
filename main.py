@@ -1,4 +1,4 @@
-from relaunch import reopenSpotify
+from relaunch import reopen_spotify
 from config import config
 import time
 
@@ -8,8 +8,8 @@ def main():
 
     #setup
     #config returns the found path on data.json for the spotify app
-    spotify_path = config()
-    spotify_should_reopen = True
+    spotify_path, spotify_should_reopen = config()
+
 
 
     #loop
@@ -17,8 +17,9 @@ def main():
     running=True
     while running:
         
-        reopenSpotify(spotify_should_reopen, spotify_path)
-        time.sleep(7.5)
+        reopen_spotify(spotify_should_reopen, spotify_path)
+        if spotify_should_reopen: time.sleep(7.5) 
+        else: break
 
 
 if __name__=="__main__":

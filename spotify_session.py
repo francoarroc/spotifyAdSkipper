@@ -6,23 +6,23 @@ from winrt.windows.media.control import (
 import json
 import pathlib
 
-async def checkCurrentPlaying(spotify_session: MediaSession ,history_path: pathlib.path) -> bool:
+async def check_current_playing(spotify_session: MediaSession, history_path: pathlib.path) -> None:
 
 
 #what i need to do
 #start a loop
 #have the loop subscribe to media manager to listen to spotify changes, using await, then take what is now being played and save it on history.json
 #check if what was appended was an ad, if it was, return true, else false:
-    adDetected = False
-    loop = asyncio.Eventloop.get_running_loop()
-    
-    spotify_session.playback_info_changed()
+
+
+    pass
     #logic to check for new data
-    return adDetected
 
 
+def check_for_ad(current_session):
+    pass
 
-async def playSpotify(spotify_session: MediaSession | None = None):
+async def play_spotify(spotify_session: MediaSession | None = None):
     if not spotify_session:
         manager = await MediaManager.request_async()
         sessions = manager.get_sessions()

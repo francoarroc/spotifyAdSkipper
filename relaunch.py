@@ -15,7 +15,7 @@ def reopen_spotify(should_open: bool, spotify_path: pathlib.Path | None = None):
 
         while not closedSpotify and time.monotonic() < deadline:
             spotify_running = any(
-                proc.info["name"].lower() == "spotify.exe"
+                (proc.info["name"] or "").lower() == "spotify.exe"
                 for proc in psutil.process_iter(["name"])
             )
             if not spotify_running:
@@ -47,7 +47,7 @@ def open_spotify(spotify_path):
 #closes spotify (windows only)
 def close_spotify() -> None:
     for proc in psutil.process_iter(["pid", "name"]):
-        if  proc.info["name"] and proc.info["name"].lower() == "spotify.exe":
+        if  (proc.info["name"] or "").casefold() == "spotify.exe":
             try:
                 proc.terminate()
             except (psutil.NoSuchProcess, psutil.AccessDenied):

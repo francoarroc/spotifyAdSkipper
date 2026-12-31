@@ -12,7 +12,7 @@ def config() -> tuple[pathlib.Path, bool]:
         default_data = {
         "spotify_path": None,
         "launch_on_startup": True,
-        "sspotify_should_reopen": True
+        "spotify_should_reopen": True
         }
 
         data_path.write_text(json.dumps(default_data, indent=4), encoding="utf-8")
@@ -23,15 +23,23 @@ def config() -> tuple[pathlib.Path, bool]:
         update_spotify_path()
         data = json.loads(data_path.read_text(encoding="utf-8"))
 
+    history_path = pathlib.Path(__file__).resolve().parent / "history.json"
+    if not pathlib.Path.exists(history_path):
+        
+        history = {
+
+        }
+
+        history_path.write_text(json.dumps(history, indent=4), encoding="utf-8")
+
     return (pathlib.Path(data["spotify_path"]),data["spotify_should_reopen"])
 
 
 
 def update_spotify_path():    
     import os
-    import pathlib
     import sys
-    import json
+
 
 
     # -Currently there's only support for windows.
@@ -81,3 +89,5 @@ def update_spotify_path():
 
     dataPath.write_text(json.dumps(data, indent=4), encoding="utf-8")
 
+if __name__=="__main__":
+    config()

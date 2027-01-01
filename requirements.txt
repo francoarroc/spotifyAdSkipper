@@ -1,0 +1,6 @@
+psutil
+pywinauto
+winrt-runtime
+winrt-Windows.Media.Control
+winrt-Windows.Foundation
+winrt-Windows.Foundation.Collections

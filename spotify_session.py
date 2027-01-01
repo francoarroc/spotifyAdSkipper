@@ -1,9 +1,8 @@
 import asyncio
 from winrt.windows.media.control import (
     GlobalSystemMediaTransportControlsSession as MediaSession,
-    GlobalSystemMediaTransportControlsSessionManager as MediaManager,
+    GlobalSystemMediaTransportControlsSessionManager as MediaManager
 )
-import json
 import pathlib
 import time
 
@@ -20,18 +19,21 @@ async def get_current_spotify_session() -> MediaSession | None:
 
     
     return None
-async def check_for_session_change(session: MediaSession, history_path: pathlib.Path) -> list:
 
+
+async def check_for_session_change(session: MediaSession, history_path: pathlib.Path):
+    loop = asyncio.get_running_loop()
+    
     pass
 
-async def check_current_playing(spotify_session: MediaSession) -> None:
-
-    pass
-
+async def check_current_playing(spotify_session: MediaSession):
+    return await spotify_session.try_get_media_properties_async()
 
 
-def check_for_ad(current_session):
-    pass
+
+def check_for_ad(info):
+    return ( info.album_title=='' and info.track_number==0 )
+    
 
 async def play_spotify(spotify_session: MediaSession | None = None) -> bool | None:
     if not spotify_session:
@@ -46,15 +48,25 @@ async def play_spotify(spotify_session: MediaSession | None = None) -> bool | No
 
 
 
-async def main():
-    manager = await MediaManager.request_async()
-    sessions = manager.get_sessions()
-    for s in sessions:
-        if s.source_app_user_model_id.lower().startswith("spotify"):
-            s.try_play_async()
+def main():
+    session = asyncio.run(get_current_spotify_session())
+    vars = asyncio.run(check_current_playing(session))
+    print(vars.album_artist)
+    print(vars.album_title)
+    print(vars.artist)
+    print(vars.title)
+    print(vars.track_number)
+
+#ad tested (spanish)
+#OUTPUT:
+# Spotify
+#
+# Spotify
+# Escucha música sin anuncios.
+# 0
 
 
 
 if __name__=="__main__":
-    asyncio.run(main())
+    main()
     

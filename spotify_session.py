@@ -5,6 +5,7 @@ from winrt.windows.media.control import (
 )
 import pathlib
 import time
+import json
 
 async def get_current_spotify_session() -> MediaSession | None:
     timeout = time.monotonic()+10
@@ -21,10 +22,19 @@ async def get_current_spotify_session() -> MediaSession | None:
     return None
 
 
-async def check_for_session_change(session: MediaSession, history_path: pathlib.Path):
+async def check_for_session_change(session: MediaSession):
     loop = asyncio.get_running_loop()
-    
-    pass
+    changed = asyncio.Event()
+
+    def on_change(sender, args):
+        if not loop.is_closed():
+            loop.call_soon_threadsafe(changed.set)
+
+    token = session.add_media_properties_changed(on_change)
+    try:
+        await changed.wait()
+    finally:
+        session.remove_media_properties_changed(token)
 
 async def check_current_playing(spotify_session: MediaSession):
     return await spotify_session.try_get_media_properties_async()
@@ -32,7 +42,17 @@ async def check_current_playing(spotify_session: MediaSession):
 
 
 def check_for_ad(info):
-    return ( info.album_title=='' and info.track_number==0 )
+    if ( info.album_title=='' and info.track_number==0 ) and (info.title != ''):
+        return True
+    
+    return {
+        "album_artist": info.album_artist,
+        "album_name": info.album_title,
+        "artist": info.artist,
+        "title": info.title,
+        "track_number": info.track_number
+        } in json.loads((pathlib.Path(__file__).resolve().parent / "ad_list.json").read_text(encoding="utf-8"))
+    
     
 
 async def play_spotify(spotify_session: MediaSession | None = None) -> bool | None:
@@ -45,7 +65,17 @@ async def play_spotify(spotify_session: MediaSession | None = None) -> bool | No
 
     else: return await spotify_session.try_play_async()
 
-
+def store_song_info(info, path: pathlib.Path):
+    song={
+        "album_artist": info.album_artist,
+        "album_name": info.album_title,
+        "artist": info.artist,
+        "title": info.title,
+        "track_number": info.track_number
+    }
+    songs = json.loads(path.read_text(encoding="utf-8"))
+    songs.append(song)
+    path.write_text(json.dumps(songs, indent=4), encoding="utf-8")
 
 
 def main():
@@ -56,15 +86,6 @@ def main():
     print(vars.artist)
     print(vars.title)
     print(vars.track_number)
-
-#ad tested (spanish)
-#OUTPUT:
-# Spotify
-#
-# Spotify
-# Escucha música sin anuncios.
-# 0
-
 
 
 if __name__=="__main__":

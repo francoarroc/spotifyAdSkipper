@@ -1,5 +1,4 @@
 import pathlib
-import time
 import json
 
 
@@ -11,7 +10,7 @@ def config() -> tuple[pathlib.Path, bool]:
         
         default_data = {
         "spotify_path": None,
-        "launch_on_startup": True,
+        #"launch_on_startup": True,
         "spotify_should_reopen": True
         }
 
@@ -26,11 +25,22 @@ def config() -> tuple[pathlib.Path, bool]:
     history_path = pathlib.Path(__file__).resolve().parent / "history.json"
     if not pathlib.Path.exists(history_path):
         
-        history = {
+        history = [
 
-        }
+        ]
 
         history_path.write_text(json.dumps(history, indent=4), encoding="utf-8")
+
+
+    #User will later be able to manually select ads stored from history to be detected as ads next time they appear. Not yet implemented in spottify_session.py
+    ad_list_path = pathlib.Path(__file__).resolve().parent / "ad_list.json"
+    if not pathlib.Path.exists(ad_list_path):
+        
+        ad_list = [
+
+        ]
+
+        ad_list_path.write_text(json.dumps(ad_list, indent=4), encoding="utf-8")
 
     return (pathlib.Path(data["spotify_path"]),data["spotify_should_reopen"])
 

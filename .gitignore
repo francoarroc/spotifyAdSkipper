@@ -2,3 +2,4 @@ data.json
 history.json
 ad_list.json
 __pycache__/
+.venv/

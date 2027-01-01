@@ -20,7 +20,7 @@ A Windows Python script that monitors the Spotify desktop client and automatical
 1. **Clone the repository:**
    ```bash
    git clone https://github.com/francoarroc/spotifyAdSkipper
-   cd spotifyRelauncher
+   cd spotifyAdSkipper
    ```
 
 2. **(Optional) Create and activate a virtual environment:**

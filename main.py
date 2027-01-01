@@ -26,7 +26,6 @@ def main():
                 session = asyncio.run(get_current_spotify_session()) 
                 while not (asyncio.run(play_spotify(spotify_session=session))):
                     time.sleep(0.1)
-            else: break
         else: store_song_info(info,path = pathlib.Path(__file__).resolve().parent / "history.json")
 
 

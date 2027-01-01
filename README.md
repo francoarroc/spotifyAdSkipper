@@ -65,7 +65,7 @@ On the first run, the script automatically creates three JSON files in the proje
 ```
 - **`spotify_should_reopen`** (`true` / `false`):
   - `true` (default): Closes Spotify on an ad, reopens it, minimizes the window, and resumes playback.
-  - `false`: Closes Spotify when an ad plays and stops the script (does not reopen Spotify).
+  - `false`: Closes Spotify when an ad plays.
 - **`spotify_path`**: Auto-detected on first run (checks both the standard `%APPDATA%\Spotify\Spotify.exe` and Microsoft Store `%LOCALAPPDATA%\Microsoft\WindowsApps\Spotify.exe` locations). If Spotify is installed elsewhere, you can set the path manually here.
 
 ### `history.json` & `ad_list.json` (Custom Ad List)
